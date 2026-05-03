@@ -8,7 +8,7 @@ const highlights = [
     icon: Beef,
     title: "15+ Meat Cuts",
     description:
-      "Picanha, fraldinha, costela – carved tableside until you say \"stop\".",
+      'Picanha, fraldinha, costela – carved tableside until you say "stop".',
   },
   {
     icon: Wine,
@@ -73,15 +73,20 @@ export function HighlightsSection() {
             <motion.div
               key={item.title}
               variants={itemVariants}
-              className="group relative bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 text-center hover:bg-white/[0.06] hover:border-amber-500/20 transition-all duration-300"
+              className="group relative bg-white/[0.03] dark:bg-white/[0.03] border border-white/[0.06] dark:border-white/[0.06] rounded-2xl p-8 text-center hover:bg-white/[0.06] dark:hover:bg-white/[0.06] hover:border-amber-500/20 hover:shadow-xl hover:shadow-amber-500/5 hover:-translate-y-1 transition-all duration-300 cursor-default"
             >
-              <div className="inline-flex items-center justify-center size-14 rounded-xl bg-amber-500/10 text-amber-500 mb-5 group-hover:bg-amber-500/15 group-hover:scale-110 transition-all duration-300">
-                <item.icon className="size-7" />
+              {/* Glow effect on hover */}
+              <div className="absolute inset-0 rounded-2xl bg-amber-500/[0.03] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative">
+                <div className="inline-flex items-center justify-center size-14 rounded-xl bg-amber-500/10 text-amber-500 mb-5 group-hover:bg-amber-500/20 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-amber-500/10 transition-all duration-300">
+                  <item.icon className="size-7" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                {item.description}
-              </p>
             </motion.div>
           ))}
         </motion.div>

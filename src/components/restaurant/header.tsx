@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -8,17 +9,19 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Menu, Flame } from "lucide-react";
+import { Menu, Flame, Sun, Moon } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Menu", href: "#menu" },
   { label: "Reviews", href: "#reviews" },
+  { label: "Find Us", href: "#location" },
   { label: "Reservations", href: "#reservation" },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const { setTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -26,11 +29,15 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-black/80 backdrop-blur-lg shadow-lg shadow-black/20"
+          ? "dark:bg-black/80 bg-white/80 backdrop-blur-lg shadow-lg shadow-black/5 dark:shadow-black/20 border-b border-gray-200/50 dark:border-white/[0.06]"
           : "bg-transparent"
       }`}
     >
@@ -50,15 +57,27 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="px-4 py-2 text-sm font-medium text-gray-300 hover:text-amber-400 hover:bg-white/5 rounded-lg transition-all"
+              className="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-amber-500/5 rounded-lg transition-all"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* CTA + Mobile Menu */}
-        <div className="flex items-center gap-3">
+        {/* CTA + Theme + Mobile Menu */}
+        <div className="flex items-center gap-2">
+          {/* Theme Toggle - CSS-only approach */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="size-9 text-gray-600 dark:text-gray-300 hover:text-amber-500 hover:bg-amber-500/5"
+            aria-label="Toggle theme"
+          >
+            <Sun className="size-[18px] dark:hidden" />
+            <Moon className="size-[18px] hidden dark:inline" />
+          </Button>
+
           <Button
             asChild
             className="hidden sm:inline-flex bg-amber-600 hover:bg-amber-500 text-white rounded-full px-5 font-semibold shadow-lg shadow-amber-600/20 hover:shadow-amber-500/30 transition-all"
@@ -72,7 +91,7 @@ export function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-gray-300 hover:text-amber-400 hover:bg-white/5"
+                className="md:hidden text-gray-600 dark:text-gray-300 hover:text-amber-500 hover:bg-amber-500/5"
               >
                 <Menu className="size-6" />
                 <span className="sr-only">Open menu</span>
@@ -80,7 +99,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-72 bg-black/95 backdrop-blur-xl border-white/10"
+              className="w-72 dark:bg-black/95 bg-white/95 backdrop-blur-xl dark:border-white/10 border-gray-200"
             >
               <SheetTitle className="text-amber-500 text-lg font-bold tracking-wider">
                 BOSSA NOVA GRILL
@@ -90,7 +109,7 @@ export function Header() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="px-4 py-3 text-gray-300 hover:text-amber-400 hover:bg-white/5 rounded-lg transition-all font-medium"
+                    className="px-4 py-3 text-gray-600 dark:text-gray-300 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-amber-500/5 rounded-lg transition-all font-medium"
                   >
                     {link.label}
                   </a>

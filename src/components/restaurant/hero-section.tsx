@@ -8,7 +8,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden bg-black"
     >
       {/* Background Image */}
       <div
@@ -33,6 +33,16 @@ export function HeroSection() {
           animate={{ y: [0, -50, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         />
+        <motion.div
+          className="absolute bottom-1/3 left-1/4 w-2 h-2 rounded-full bg-amber-500/20"
+          animate={{ y: [0, -20, 0], opacity: [0.2, 0.6, 0.2] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute top-1/2 right-1/4 w-1.5 h-1.5 rounded-full bg-amber-500/15"
+          animate={{ y: [0, 15, 0], opacity: [0.15, 0.5, 0.15] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        />
       </div>
 
       {/* Content */}
@@ -50,7 +60,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight text-white">
             Fire. Meat.{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">
               Soul.
@@ -65,7 +75,7 @@ export function HeroSection() {
             <Button
               asChild
               size="lg"
-              className="bg-amber-600 hover:bg-amber-500 text-white rounded-full px-8 text-base font-semibold shadow-lg shadow-amber-600/25 hover:shadow-amber-500/35 transition-all h-12"
+              className="bg-amber-600 hover:bg-amber-500 text-white rounded-full px-8 text-base font-semibold shadow-lg shadow-amber-600/25 hover:shadow-amber-500/35 hover:shadow-xl transition-all h-12"
             >
               <a href="#reservation">Reserve a Table →</a>
             </Button>
@@ -73,7 +83,7 @@ export function HeroSection() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white/20 text-white hover:bg-white/10 hover:text-white rounded-full px-8 text-base font-semibold transition-all h-12 bg-transparent"
+              className="border-white/20 text-white hover:bg-white/10 hover:text-white rounded-full px-8 text-base font-semibold transition-all h-12 bg-white/5 backdrop-blur-sm"
             >
               <a href="#menu">Explore Menu</a>
             </Button>
@@ -87,14 +97,22 @@ export function HeroSection() {
                 <strong className="text-white">4.6</strong> (192 reviews)
               </span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <a
+              href="tel:+41440001234"
+              className="flex items-center gap-1.5 hover:text-amber-400 transition-colors"
+            >
               <Clock className="size-4 text-amber-500" />
               <span>Daily 18:00 – 23:00</span>
-            </div>
-            <div className="flex items-center gap-1.5">
+            </a>
+            <a
+              href="https://maps.google.com/?q=Hohlstrasse+18+8004+Zurich"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 hover:text-amber-400 transition-colors"
+            >
               <MapPin className="size-4 text-amber-500" />
               <span>Zurich, Hohlstrasse 18</span>
-            </div>
+            </a>
           </div>
         </motion.div>
       </div>

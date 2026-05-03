@@ -135,22 +135,21 @@
   }
 }
 
-/* Custom scrollbar for the restaurant dark theme */
-::-webkit-scrollbar {
+/* Custom scrollbar for dark theme */
+.dark ::-webkit-scrollbar {
   width: 8px;
 }
-::-webkit-scrollbar-track {
+.dark ::-webkit-scrollbar-track {
   background: oklch(0.12 0.005 60);
 }
-::-webkit-scrollbar-thumb {
+.dark ::-webkit-scrollbar-thumb {
   background: oklch(0.35 0.01 60);
   border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover {
+.dark ::-webkit-scrollbar-thumb:hover {
   background: oklch(0.45 0.015 60);
 }
 
-/* Custom utilities */
 .text-balance {
   text-wrap: balance;
 }
