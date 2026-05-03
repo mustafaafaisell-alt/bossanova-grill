@@ -26,7 +26,7 @@ export function LocationSection() {
         </motion.div>
 
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* Quick Info Cards */}
+          {/* Left column — Info cards */}
           <motion.div
             className="space-y-4"
             initial={{ opacity: 0, x: -24 }}
@@ -34,6 +34,7 @@ export function LocationSection() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
           >
+            {/* Phone */}
             <a
               href="tel:+41440001234"
               className="group flex items-start gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 hover:border-amber-500/20 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-amber-500/5 hover:-translate-y-0.5 transition-all duration-300"
@@ -48,6 +49,7 @@ export function LocationSection() {
               </div>
             </a>
 
+            {/* Address */}
             <a
               href="https://maps.google.com/?q=Hohlstrasse+18+8004+Zurich"
               target="_blank"
@@ -64,6 +66,7 @@ export function LocationSection() {
               </div>
             </a>
 
+            {/* Hours */}
             <div className="group flex items-start gap-4 bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 hover:border-amber-500/20 hover:bg-white/[0.06] hover:shadow-lg hover:shadow-amber-500/5 hover:-translate-y-0.5 transition-all duration-300">
               <div className="size-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 shrink-0 group-hover:bg-amber-500/15 transition-colors">
                 <Clock className="size-5" />
@@ -90,9 +93,10 @@ export function LocationSection() {
             </a>
           </motion.div>
 
-          {/* Google Maps Embed */}
+          {/* ==================== GOOGLE MAPS EMBED ==================== */}
+          {/* Matches: iframe src="https://maps.google.com/maps?q=Hohlstrasse%2018%2C%208004%20Zurich&t=&z=15&ie=UTF8&iwloc=&output=embed" */}
           <motion.div
-            className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/[0.06] shadow-xl shadow-black/10 min-h-[350px] lg:min-h-[420px]"
+            className="lg:col-span-2 rounded-2xl overflow-hidden border border-white/[0.06] shadow-xl shadow-black/10"
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -100,14 +104,13 @@ export function LocationSection() {
           >
             <iframe
               title="Bossa Nova Grill Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2759.8!2d8.5083!3d47.3856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47900b3a1e5b5555%3A0x123456789!2sHohlstrasse+18%2C+8004+Z%C3%BCrich!5e0!3m2!1sen!2sch!4v1700000000000!5m2!1sen!2sch"
+              src="https://maps.google.com/maps?q=Hohlstrasse%2018%2C%208004%20Zurich&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: "inherit" }}
+              style={{ border: 0, minHeight: "400px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="grayscale-[30%] contrast-[1.05]"
             />
           </motion.div>
         </div>

@@ -10,19 +10,16 @@ import { MenuSection } from "@/components/restaurant/menu-section";
 import { ReservationSection } from "@/components/restaurant/reservation-section";
 import { LocationSection } from "@/components/restaurant/location-section";
 import { Footer } from "@/components/restaurant/footer";
-import { CalendarCheck } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function HomePage() {
-  const [showFloatingBtn, setShowFloatingBtn] = useState(false);
+  const [showBookBtn, setShowBookBtn] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show button after scrolling past the hero (about 80% of viewport)
-      setShowFloatingBtn(window.scrollY > window.innerHeight * 0.8);
+    const onScroll = () => {
+      setShowBookBtn(window.scrollY > 400);
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -39,23 +36,17 @@ export default function HomePage() {
       </main>
       <Footer />
 
-      {/* Sticky Mobile "Book Now" Floating Button */}
-      <AnimatePresence>
-        {showFloatingBtn && (
-          <motion.a
-            href="#reservation"
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="md:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-3.5 rounded-full shadow-xl shadow-amber-600/30 hover:shadow-amber-500/40 transition-all active:scale-95"
-            aria-label="Book a table"
-          >
-            <CalendarCheck className="size-5" />
-            <span className="text-sm">Book Now</span>
-          </motion.a>
-        )}
-      </AnimatePresence>
+      {/* ==================== STICKY MOBILE BOOK BUTTON (visible only on phones) ==================== */}
+      {/* Matches: md:hidden fixed bottom-4 right-4 bg-amber-600 hover:bg-amber-700 text-white p-4 rounded-full shadow-2xl z-50 */}
+      {showBookBtn && (
+        <a
+          href="#reservation"
+          className="md:hidden fixed bottom-4 right-4 bg-amber-600 hover:bg-amber-700 text-white p-4 rounded-full shadow-2xl z-50 transition no-underline"
+          style={{ fontSize: "20px", lineHeight: 1 }}
+        >
+          📅 Book Now
+        </a>
+      )}
     </div>
   );
 }
