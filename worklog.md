@@ -22,3 +22,26 @@ Stage Summary:
 - All 8 audit items addressed: Google Maps embed, phone tel: links, toast notifications, dark/light mode toggle, enhanced hover effects, restaurant photo gallery, more images, complete interactive footer
 - Lint passes cleanly, dev server compiles successfully
 - Website now meets premium sellable standard with conversion-focused interactive elements
+
+---
+Task ID: 3
+Agent: main
+Task: Add missing audit items - Menu Modal + Sticky Mobile Book Button
+
+Work Log:
+- Analyzed existing codebase to identify which audit items were already implemented vs missing
+- Found items already done: Reservation form with toast feedback, Google Maps embed, Footer, Click-to-call, Hover effects, Dark/light mode
+- Added "View Full Menu" button below Ambiance gallery section with animated Dialog modal (Framer Motion AnimatePresence)
+- Modal shows 8 Rodizio menu items (Picanha CHF 49, Fraldinha CHF 45, Costela CHF 42, Cordeiro CHF 55, Linguica CHF 29, Feijoada CHF 29, Grilled Pineapple Included, Caipirinha CHF 18)
+- Modal features: smooth enter/exit animations, backdrop blur, dietary tags (GF/DF/V), Signature badge, children pricing, sticky header with close button, scrollable content
+- Added sticky floating "Book Now" button on mobile (md:hidden) with scroll-aware visibility (appears after 80% of viewport), smooth AnimatePresence animation, CalendarCheck icon, active:scale-95 touch feedback
+- Updated page.tsx to manage floating button state with passive scroll listener
+- Lint passes cleanly, dev server compiles successfully
+
+Stage Summary:
+- All 5 audit items from user's latest message are now complete
+- 1. Menu visible: "View Full Menu" button with full modal (Picanha, Fraldinha, Costela, Feijoada, etc.)
+- 2. Reservation form: Already had demo toast feedback from previous session
+- 3. Google Maps: Already had iframe embed from previous session
+- 4. Footer: Already complete with copyright, privacy, Instagram from previous session
+- 5. Mobile floating button: NEW - sticky "Book Now" with scroll-aware animation
